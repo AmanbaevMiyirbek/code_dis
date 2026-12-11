@@ -1,0 +1,13 @@
+import re, numpy as np
+from sklearn.feature_extraction.text import TfidfTransformer
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+ 
+terms = ["отличн","прекрасн","красив","рекоменд","музык","игр",
+         "сюжет","скучн","затянут","ужасн","разочарован","зря"]
+# texts — список из 10 отзывов (шаг 1)
+M = np.array([[len(re.findall(t, x.lower())) for t in terms] for x in texts])
+X = TfidfTransformer().fit_transform(M).toarray()   # TF-IDF + L2-нормировка
+km = KMeans(n_clusters=2, n_init=20, random_state=0).fit(X)
+print(km.labels_)                                     # номера кластеров
+print(silhouette_score(X, km.labels_, metric="cosine"))
